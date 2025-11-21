@@ -93,7 +93,7 @@ export interface MessageSummary {
 }
 
 /**
- * Lists Gmail messages with optional label and query filtering.
+ * Lists Gmail messages.
  * @param cfg Gmail configuration
  * @param accessToken OAuth access token
  * @param maxMessages Maximum number of messages to return (capped at 50)
@@ -111,14 +111,6 @@ export async function listMessages(
   );
 
   url.searchParams.set('maxResults', maxResults.toString());
-
-  if (cfg.intakeLabel) {
-    url.searchParams.set('labelIds', cfg.intakeLabel);
-  }
-
-  if (cfg.query) {
-    url.searchParams.set('q', cfg.query);
-  }
 
   const response = await fetch(url.toString(), {
     headers: {

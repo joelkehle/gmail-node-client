@@ -11,9 +11,6 @@ describe('loadGmailConfig', () => {
     delete process.env.GOOGLE_CLIENT_SECRET;
     delete process.env.GOOGLE_REFRESH_TOKEN;
     delete process.env.GMAIL_USER_EMAIL;
-    delete process.env.GMAIL_LABEL_INTAKE;
-    delete process.env.GMAIL_LABEL_PROCESSED;
-    delete process.env.GMAIL_QUERY;
   });
 
   afterEach(() => {
@@ -106,46 +103,9 @@ describe('loadGmailConfig', () => {
       clientSecret: 'test-client-secret',
       refreshToken: 'test-refresh-token',
       userEmail: 'test@example.com',
-      intakeLabel: undefined,
-      processedLabel: undefined,
-      query: undefined,
     });
   });
 
-  it('includes optional fields when they are set', () => {
-    process.env.GOOGLE_CLIENT_ID = 'test-client-id';
-    process.env.GOOGLE_CLIENT_SECRET = 'test-client-secret';
-    process.env.GOOGLE_REFRESH_TOKEN = 'test-refresh-token';
-    process.env.GMAIL_USER_EMAIL = 'test@example.com';
-    process.env.GMAIL_LABEL_INTAKE = 'Label_123';
-    process.env.GMAIL_LABEL_PROCESSED = 'Label_456';
-    process.env.GMAIL_QUERY = 'from:important@example.com';
-
-    const config = loadGmailConfig();
-
-    expect(config).toEqual({
-      clientId: 'test-client-id',
-      clientSecret: 'test-client-secret',
-      refreshToken: 'test-refresh-token',
-      userEmail: 'test@example.com',
-      intakeLabel: 'Label_123',
-      processedLabel: 'Label_456',
-      query: 'from:important@example.com',
-    });
-  });
-
-  it('handles optional fields as undefined when not set', () => {
-    process.env.GOOGLE_CLIENT_ID = 'test-client-id';
-    process.env.GOOGLE_CLIENT_SECRET = 'test-client-secret';
-    process.env.GOOGLE_REFRESH_TOKEN = 'test-refresh-token';
-    process.env.GMAIL_USER_EMAIL = 'test@example.com';
-    // Optional fields not set
-
-    const config = loadGmailConfig();
-
-    expect(config.intakeLabel).toBeUndefined();
-    expect(config.processedLabel).toBeUndefined();
-    expect(config.query).toBeUndefined();
-  });
 });
+
 

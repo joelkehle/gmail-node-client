@@ -10,12 +10,6 @@ export interface GmailConfig {
   refreshToken: string;
   /** Gmail account email address */
   userEmail: string;
-  /** Optional label ID for filtering messages by intake label */
-  intakeLabel?: string;
-  /** Optional label ID for processed messages */
-  processedLabel?: string;
-  /** Optional Gmail search query string for filtering messages */
-  query?: string;
 }
 
 /**
@@ -56,9 +50,6 @@ export function loadGmailConfig(): GmailConfig {
     clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     refreshToken: process.env.GOOGLE_REFRESH_TOKEN!,
     userEmail: process.env.GMAIL_USER_EMAIL!,
-    intakeLabel: process.env.GMAIL_LABEL_INTAKE,
-    processedLabel: process.env.GMAIL_LABEL_PROCESSED,
-    query: process.env.GMAIL_QUERY,
   };
 }
 

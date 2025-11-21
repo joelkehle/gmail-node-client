@@ -65,65 +65,6 @@ describe('listMessages', () => {
     expect(callUrl).toContain('maxResults=10');
   });
 
-  it('includes labelIds query param when intakeLabel is set', async () => {
-    const configWithLabel: GmailConfig = {
-      ...mockConfig,
-      intakeLabel: 'Label_123',
-    };
-
-    const mockFetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({ messages: [] }),
-    });
-
-    global.fetch = mockFetch;
-
-    await listMessages(configWithLabel, accessToken, 10);
-
-    const callUrl = mockFetch.mock.calls[0][0];
-    expect(callUrl).toContain('labelIds=Label_123');
-  });
-
-  it('includes q query param when query is set', async () => {
-    const configWithQuery: GmailConfig = {
-      ...mockConfig,
-      query: 'from:important@example.com',
-    };
-
-    const mockFetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({ messages: [] }),
-    });
-
-    global.fetch = mockFetch;
-
-    await listMessages(configWithQuery, accessToken, 10);
-
-    const callUrl = mockFetch.mock.calls[0][0];
-    const urlObj = new URL(callUrl);
-    expect(urlObj.searchParams.get('q')).toBe('from:important@example.com');
-  });
-
-  it('includes both labelIds and q when both are set', async () => {
-    const configWithBoth: GmailConfig = {
-      ...mockConfig,
-      intakeLabel: 'Label_123',
-      query: 'from:important@example.com',
-    };
-
-    const mockFetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({ messages: [] }),
-    });
-
-    global.fetch = mockFetch;
-
-    await listMessages(configWithBoth, accessToken, 10);
-
-    const callUrl = mockFetch.mock.calls[0][0];
-    expect(callUrl).toContain('labelIds=Label_123');
-    expect(callUrl).toContain('q=from%3Aimportant%40example.com');
-  });
 
   it('returns empty array when no messages found', async () => {
     const mockFetch = vi.fn().mockResolvedValue({

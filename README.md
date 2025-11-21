@@ -10,7 +10,7 @@ This library provides clean, production-ready Gmail OAuth2 and API integration c
 
 - **Production Quality**: Full TypeScript type safety, comprehensive JSDoc documentation, fail-hard error handling
 - **OAuth2 Authentication**: Exchange Google OAuth2 refresh tokens for access tokens
-- **Message Operations**: List Gmail messages with optional label/query filtering, fetch full message details
+- **Message Operations**: List Gmail messages, fetch full message details
 - **Reusable Library**: Clean, modular code structure that can be easily imported into other applications
 - **CLI Tool**: Simple command-line interface for testing and debugging
 
